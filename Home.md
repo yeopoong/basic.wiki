@@ -16,12 +16,12 @@
 1. 테스트
   1. JUnit
 
-1. 데이터베이스
+[X]1. 데이터베이스
   1. JDBC
   1. Mybatis
   1. JPA
 
-1. 빌드 및 배포  
+[X]1. 빌드 및 배포  
   1. Maven
     * Dependency
     * Nexus
