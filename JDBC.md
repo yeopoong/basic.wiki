@@ -109,17 +109,59 @@ public class JdbcTest {
 }
 ```
 
+`HSQL Database Library 의존성 추가`
+```xml
+<dependencies>
+...
+        <!-- HyperSQL DB -->
+        <dependency>
+            <groupId>org.hsqldb</groupId>
+            <artifactId>hsqldb</artifactId>
+            <version>2.3.2</version>
+        </dependency>
+...
+</dependencies>
+```
+
 ### DataSource 
  * Connection Pool
- * JNDI(Java Naming and Directory Interface)
 
 #### MyBatis 
- * 바이트 
-   * Input
-   * Output
- * 문자 
-   * Reader
-   * Writer
+
+`NewsMapper`
+```java
+@Repository
+public interface NewsMapper {
+
+    public List<NewsVo> selectArticleList(NewsVo vo);
+}
+```
+
+`NewsVo`
+```java
+public class NewsVo {
+
+    private int idx;
+    private String title;
+    private String content;
+    private String writer;
+    private String state;
+    private String regdate;
+}
+```
+
+`main/resources/META-INF/mybatis/mapper/kyun/news/newsMapper.xml/newsMapper.xml`
+```xml
+<mapper namespace="kyun.news.mapper.NewsMapper">
+
+	<select id="selectArticleList" resultType="kyun.news.vo.NewsVo">
+		<![CDATA[
+			SELECT * FROM SAMPLE  
+		]]> 
+	</select>
+
+</mapper>	
+```
 
 #### JPA
   * CPU
