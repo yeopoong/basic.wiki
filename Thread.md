@@ -13,7 +13,5 @@ amount += amount;
 
 #### Critical section 
 
-#### 전문
+#### Concurrent
   * Header
-  * Body
-  * 고려사항: 포멧, 파싱, 반복, 가변
