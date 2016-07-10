@@ -15,7 +15,8 @@
    * Heap
 
 #### 객체지향
-`객체지향의 3대 원칙`
+`객체지향의 특징`
+>  * Abstraction
 >  * Encapsulation
 >  * Inheritance
 >  * Polymorphism

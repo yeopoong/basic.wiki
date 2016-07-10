@@ -1,5 +1,7 @@
 ### JDBC(Java Database Connectivity)
 
+---
+
 ### How to JDBC Programming 
  1. JDBC Driver Loading 
  2. Get DB Connection 
@@ -126,7 +128,9 @@ public class JdbcTest {
 ### DataSource 
  * Connection Pool
 
-#### MyBatis 
+---
+
+### MyBatis 
 
 `NewsMapper`
 ```java
@@ -163,7 +167,9 @@ public class NewsVo {
 </mapper>	
 ```
 
-#### JPA
+---
+
+### JPA
   * CPU
   * GC
   * Thread Blocking 
