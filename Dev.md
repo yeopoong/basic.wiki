@@ -28,6 +28,97 @@
   * Class
   * Interface
   * Abstract
+ 
+##### 실습
+`Car`
+```java
+public class Car {
+
+    int speed;
+
+    public void moveLocation(boolean horizontal) {
+    }
+
+    public void drive(boolean horizontal, int interval) {
+    }
+}
+```
+
+`Road`
+ ```java
+ public class Road {
+
+    public void addCar(Car car) {
+    }
+}
+```
+
+`AutoDriver`
+```java
+public class AutoDriver {
+
+    private Car car;
+
+    private long interval;
+    boolean horizontal;
+
+    public AutoDriver(Car car, boolean horizontal, long interval) {
+        this.car = car;
+        this.horizontal = horizontal;
+        this.interval = interval;
+    }
+
+    public void run() {
+        Point p = car.getLocation();
+
+        while (p.x < 590 && p.y < 390) {
+            car.moveLocation(horizontal);
+
+            try {
+                Thread.sleep(interval);
+            } catch (InterruptedException e) {
+                e.printStackTrace();
+            }
+            
+            p = car.getLocation();
+        }
+
+        car.removeCar();
+    }
+}
+```
+
+`AutoDriveSystem`
+```java
+public class AutoDriveSystem {
+
+    public static void main(String[] args) {
+        Road road = new Road();
+
+        Car car = launchCar(20, 100, Color.RED);
+        road.add(car);
+        car.drive(true, 10);
+
+        car = launchCar(50, 200, Color.YELLOW);
+        road.add(car);
+        car.drive(true, 20);
+
+        car = launchCar(300, 20, Color.BLUE);
+        road.add(car);
+        car.drive(false, 30);
+    }
+
+    private static Car launchCar(int x, int y, Color color) {
+        Car car = new Car();
+        car.setBackground(color);
+        car.setSize(10, 10);
+        car.setLocation(x, y);
+
+        return car;
+    }
+}
+```
+
 
 #### 기본문법
 
