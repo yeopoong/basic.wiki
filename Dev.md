@@ -5,6 +5,8 @@
  * Eclipse 설치  
  http://www.eclipse.org/downloads/
 
+---
+
 ### 자바 시작하기 
  * Maven Project
    > $ pom.xml
@@ -26,6 +28,8 @@
    * Static
    * Stack
    * Heap
+
+---
 
 ### 객체지향
 
@@ -109,6 +113,8 @@ public static void main(String[] args) {
     }
 ```
 
+---
+
 ### 기본문법
 
 #### 기본자료형
@@ -150,7 +156,7 @@ arr4[2] = new int[3];
 
 * 실습  
 
-다음의 인터페이스를 배열을 이용하여 구현하세요.
+다음의 `List` 자료구조를 다음의 인터페이스와 **배열**을 이용하여 구현하세요.
 
 `List.java`
 ```java
@@ -164,7 +170,9 @@ public interface List {
 }
 ```
 
-참조: [단위테스트](Test#JUnit을 이용한 단위테스트)
+참조: [단위테스트](Test#junit%EC%9D%84-%EC%9D%B4%EC%9A%A9%ED%95%9C-%EB%8B%A8%EC%9C%84%ED%85%8C%EC%8A%A4%ED%8A%B8)
+
+---
 
 ### Java Collections Framework
  * Collection   
@@ -179,16 +187,58 @@ public interface List {
  An object that maps keys to values.
      * HashMap 
 
-### Lambda
- * Maven 
- * Gradle
- * Nexus
+---
 
-### QA
- * Test 
-   * JUnit
-   * Cobertura
- * SonarQube
+### 예외처리
 
-### CI(Continuous Integration) 
- * Jenkins 
+![예외클래스의 구조](image/Exception-Class.png)
+#### Throwable
+ The `Throwable` class is the superclass of all errors and exceptions in the Java language.
+
+#### Error
+오류(Error)는 시스템에 비정상적인 상황이 생겼을 때 발생한다. 
+이는 시스템 레벨에서 발생하기 때문에 심각한 수준의 오류이다. 
+따라서 개발자가 미리 예측하여 처리할 수 없기 때문에, 
+애플리케이션에서 오류에 대한 처리를 신경 쓰지 않아도 된다.
+
+#### Exception
+오류가 시스템 레벨에서 발생한다면, 
+예외(Exception)는 개발자가 구현한 로직에서 발생한다. 
+즉, 예외는 발생할 상황을 미리 예측하여 처리할 수 있다. 
+또한, 예외는 개발자가 처리할 수 있기 때문에 예외를 구분하고 그에 따른 처리 방법을 명확히 알고 적용하는 것이 중요하다.
+
+* Catched Exception
+  * Exception
+* Uncatched Exception
+  * RuntimeException
+
+#### 예외처리 구문
+
+* try ~ catch ~ finally 
+
+```java
+int[] intArray = new int[5];
+
+try {
+    System.out.println(intArray[5]);
+} catch (Exception e) {
+    System.out.println(intArray.length);
+} finally {
+    System.out.println("Here is finally");
+}
+System.out.println("This code should run.");
+```
+
+* throw & throws 
+
+```java
+public void throwException(int number) throws Exception {
+    try {
+        if (number > 12) {
+            throw new Exception("Number is over than 12");
+        }
+    } catch (Exception e) {
+        throw e;
+    }
+}
+```
