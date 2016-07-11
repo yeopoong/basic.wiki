@@ -36,7 +36,7 @@
 >  * Polymorphism
 
 #### 실습
-`Car`
+`Car.java`
 ```java
 public class Car {
 
@@ -63,7 +63,7 @@ public class Car {
 }
 ```
 
-`Road`
+`Road.java`
  ```java
 public class Road {
 
@@ -82,7 +82,7 @@ public class Road {
 }
 ```
 
-`AutoDriver`
+`AutoDriveSystem.java`
 ```java
 public static void main(String[] args) {
         Road road = new Road();
@@ -109,41 +109,9 @@ public static void main(String[] args) {
     }
 ```
 
-`AutoDriveSystem`
-```java
-public class AutoDriveSystem {
+### 기본문법
 
-    public static void main(String[] args) {
-        Road road = new Road();
-
-        Car car = launchCar(20, 100, Color.RED);
-        road.add(car);
-        car.drive(true, 10);
-
-        car = launchCar(50, 200, Color.YELLOW);
-        road.add(car);
-        car.drive(true, 20);
-
-        car = launchCar(300, 20, Color.BLUE);
-        road.add(car);
-        car.drive(false, 30);
-    }
-
-    private static Car launchCar(int x, int y, Color color) {
-        Car car = new Car();
-        car.setBackground(color);
-        car.setSize(10, 10);
-        car.setLocation(x, y);
-
-        return car;
-    }
-}
-```
-
-
-#### 기본문법
-
-##### 기본자료형
+#### 기본자료형
 
 * 정수형: byte, char, short, int, long
 * 소수형: float, double
@@ -151,12 +119,12 @@ public class AutoDriveSystem {
 
 > 형변환(Casting): 작은범위에서 큰범위로는 묵시적으로 가능하다.
 
-##### 제어문
+#### 제어문
 
 * 조건문: if, switch 
 * 반복문: for, while, do-while 
 
-##### 배열
+#### 배열
 
 * 선언
 ```java
@@ -196,7 +164,7 @@ public interface List {
 }
 ```
 
-참조: [단위테스트](Test#2)
+참조: [단위테스트](Test#JUnit을 이용한 단위테스트)
 
 ### Java Collections Framework
  * Collection   

@@ -7,7 +7,7 @@
 * Execute test suite
 
 #### JUnit을 이용한 단위테스트
-`ArrayListTest
+`ArrayListTest.java`
 ```java
 @FixMethodOrder(MethodSorters.NAME_ASCENDING)
 public class ArrayListTest {
