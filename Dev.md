@@ -1,91 +1,112 @@
 ### 개발환경
- * JDK 설치 
+ * JDK 설치   
+ http://www.oracle.com/technetwork/java/javase/downloads/index.html
    > $ java -version
- * Eclipse 설치
- * Plugin 설치
+ * Eclipse 설치  
+ http://www.eclipse.org/downloads/
 
 ### 자바 시작하기 
  * Maven Project
    > $ pom.xml
- * HelloWorld
+
+ * Hello World Example  
+   `HelloWorld.java`
+   ```java
+    public class HelloWorld {
+
+        public static void main(String[] args) {
+            String message = "Hello World!";
+            System.out.println(message);
+        }
+    }
+   ```
    > $ javac HelloWorld.java 
+
  * JVM 구조
    * Static
    * Stack
    * Heap
 
-#### 객체지향
-`객체지향의 특징`
+### 객체지향
+
+#### 객체지향의 특징
 >  * Abstraction
 >  * Encapsulation
 >  * Inheritance
 >  * Polymorphism
 
-`개요`
->  * Overriding
->  * Overloading
-
-  * Class
-  * Interface
-  * Abstract
- 
-##### 실습
+#### 실습
 `Car`
 ```java
 public class Car {
 
-    int speed;
+    int x;
+    int y;
+    Color color;
 
-    public void moveLocation(boolean horizontal) {
+    public void setColor(Color color) {
+        this.color = color;
     }
 
-    public void drive(boolean horizontal, int interval) {
+    public void setLocation(int x, int y) {
+        this.x = x;
+        this.y = y;
+    }
+
+    public void move(boolean horizontal) {
+        if (horizontal) {
+            x = x + 1;
+        } else {
+            y = y + 1;
+        }
     }
 }
 ```
 
 `Road`
  ```java
- public class Road {
+public class Road {
+
+    private Car[] cars = new Car[10];
+    private int index;
 
     public void addCar(Car car) {
+        cars[index++] = car;
+    }
+
+    public void allCar() {
+        for (Car car : cars) {
+            System.out.println(car);
+        }
     }
 }
 ```
 
 `AutoDriver`
 ```java
-public class AutoDriver {
+public static void main(String[] args) {
+        Road road = new Road();
 
-    private Car car;
+        Car car = new Car();
+        car.setColor(Color.RED);
+        car.setLocation(20, 100);
+        road.addCar(car);
+        car.move(true);
 
-    private long interval;
-    boolean horizontal;
+        car = new Car();
+        car.setColor(Color.YELLOW);
+        car.setLocation(50, 200);
+        road.addCar(car);
+        car.move(true);
 
-    public AutoDriver(Car car, boolean horizontal, long interval) {
-        this.car = car;
-        this.horizontal = horizontal;
-        this.interval = interval;
+        car = new Car();
+        car.setColor(Color.BLUE);
+        car.setLocation(300, 20);
+        road.addCar(car);
+        car.move(false);
+
+        road.allCar();
     }
-
-    public void run() {
-        Point p = car.getLocation();
-
-        while (p.x < 590 && p.y < 390) {
-            car.moveLocation(horizontal);
-
-            try {
-                Thread.sleep(interval);
-            } catch (InterruptedException e) {
-                e.printStackTrace();
-            }
-            
-            p = car.getLocation();
-        }
-
-        car.removeCar();
-    }
-}
 ```
 
 `AutoDriveSystem`
@@ -130,10 +151,6 @@ public class AutoDriveSystem {
 
 > 형변환(Casting): 작은범위에서 큰범위로는 묵시적으로 가능하다.
 
-##### 연산자
-
-* 정수형: byte, char, short, int, long
-
 ##### 제어문
 
 * 조건문: if, switch 
@@ -149,11 +166,13 @@ int[] arr1 = new int[3];
 ```java
 int[] arr2 = {1, 2, 3}; 
 ```
+
 * 다차원 배열
 ```java
 int[][] arr3 = new int[3][3]; 
 ```
-`Ragged Array`
+
+* Ragged Array
 ```java
 int[][] arr4 = new int[3][]; 
 arr4[0] = new int[1];
@@ -161,9 +180,36 @@ arr4[1] = new int[2];
 arr4[2] = new int[3];
 ```
 
-### Collection Framework
- * List 
- * Map
+* 실습  
+
+다음의 인터페이스를 배열을 이용하여 구현하세요.
+
+`List.java`
+```java
+public interface List {
+    public void add(Object obj);
+    public void update(int index, Object value);
+    public void remove(int index);
+
+    public int getSize();
+    public Object get(int i);
+}
+```
+
+참조: [단위테스트](Test#2)
+
+### Java Collections Framework
+ * Collection   
+ The root interface in the *collection hierarchy*.
+   * List 
+   An ordered collection (also known as a *sequence*).
+     * ArrayList
+   * Set  
+   A collection that contains no duplicate elements.
+     * HashSet 
+ * Map  
+ An object that maps keys to values.
+     * HashMap 
 
 ### Lambda
  * Maven 
