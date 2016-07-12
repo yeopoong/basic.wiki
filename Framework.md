@@ -68,8 +68,12 @@ public class HelloTest {
 ```
 
 #### Spring Web MVC
+ `The request processing workflow in Spring Web MVC (high level)`
+![](image/spring_mvc.png)
+사진출처: http://docs.spring.io/spring/docs/current/spring-framework-reference/html/mvc.html
 
 #####  MVC Architecture
+![](image/mvc.png)
 
 ##### Spring 환경설정
 
@@ -108,8 +112,26 @@ public class HelloTest {
 </beans>
 ```
 ##### Controller
-##### Service
-##### DAO
+
+```java
+@Controller
+public class HelloController {
+
+    @Resource
+    Hello hello;
+
+    @RequestMapping("/hello")
+    public String hello(Model model) {
+        model.addAttribute("message", "Hello World!");
+        return "helloWorld";
+    }
+
+    @RequestMapping("/hello/sayHello")
+    public void sayHello() {
+        hello.sayHello("World");
+    }
+}
+```
 
 #### REST API 
   * REST 개요 

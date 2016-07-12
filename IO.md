@@ -5,8 +5,8 @@
 
 #### I/O Stream 
   * 바이트 스트림
-    * Input
-    * Output
+    * InputStream
+    * OutputStream
   * 문자 스트림
     * Reader
     * Writer

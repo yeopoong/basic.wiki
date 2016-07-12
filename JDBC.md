@@ -126,7 +126,36 @@ public class JdbcTest {
 ```
 
 ### DataSource 
- * Connection Pool
+
+ * Connection Pool vs. DataSource
+
+`datasource-context.xml`
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="
+		http://www.springframework.org/schema/beans 
+		http://www.springframework.org/schema/beans/spring-beans.xsd">
+        
+    <bean id="dataSource" class="org.apache.commons.dbcp.BasicDataSource">
+        <property name="driverClassName" value="${DB_DRIVER}"/>
+        <property name="url" value="${DB_URL}"/>
+        <property name="username" value="${DB_USERNAME}"/>
+        <property name="password" value="${DB_PASSWORD}"/>
+        <property name="poolPreparedStatements" value="true" />
+        <property name="maxActive" value="100" />
+        <property name="maxWait" value="1000" />
+     </bean> 
+</beans>
+```
+
+`datasource.properties`
+```xml
+DB_DRIVER=com.mysql.jdbc.Driver
+DB_URL=jdbc:mysql://110.15.7.181:3306/YONHAP?useUnicode=true&characterEncoding=UTF8
+DB_USERNAME=yonhap
+DB_PASSWORD=cloud3336
+```
 
 ---
 
@@ -169,9 +198,59 @@ public class NewsVo {
 </mapper>	
 ```
 
+`mybatis-context.xml`
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="
+		http://www.springframework.org/schema/beans 
+		http://www.springframework.org/schema/beans/spring-beans-3.0.xsd
+		">
+        
+    <bean id="sqlSessionFactory" class="org.mybatis.spring.SqlSessionFactoryBean">
+        <property name="dataSource" ref="dataSource"/>
+        <property name="configLocation" value="classpath:/META-INF/mybatis/mybatis-config.xml"/>
+        <property name="mapperLocations" value="classpath:/META-INF/mybatis/mapper/kyun/**/*.xml" />
+    </bean> 
+       
+    <bean class="org.mybatis.spring.mapper.MapperScannerConfigurer">
+        <property name="basePackage" value="kyun.news" />
+        <property name="annotationClass" value="org.springframework.stereotype.Repository"/>
+    </bean>
+
+</beans>
+```
+
+`mybatis-config.xml`
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE configuration PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "HTTP://mybatis.org/dtd/mybatis-3-config.dtd">
+<configuration>
+
+	<settings>
+		<setting name="cacheEnabled" value="false"/>
+		<setting name="callSettersOnNulls" value="true"/>	
+		<setting name="useGeneratedKeys" value="true"/>
+		<setting name="lazyLoadingEnabled" value="true"/>
+		<setting name="defaultStatementTimeout" value="3000"/>
+		<setting name="jdbcTypeForNull" value="VARCHAR" />
+	</settings>
+	
+</configuration>
+```
+
+`app-context.xml`
+```xml
+    <bean class="org.springframework.beans.factory.config.PropertyPlaceholderConfigurer">
+        <property name="locations">
+            <value>classpath:META-INF/properties/datasource.properties</value>
+        </property>
+    </bean>
+
+    <import resource="classpath:META-INF/datasource/datasource-context.xml" />
+    <import resource="classpath:META-INF/mybatis/mybatis-context.xml" />
+```
+
 ---
 
 ### JPA
-  * CPU
-  * GC
-  * Thread Blocking 
