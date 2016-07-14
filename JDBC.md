@@ -138,23 +138,24 @@ public class JdbcTest {
 		http://www.springframework.org/schema/beans/spring-beans.xsd">
         
     <bean id="dataSource" class="org.apache.commons.dbcp.BasicDataSource">
-        <property name="driverClassName" value="${DB_DRIVER}"/>
-        <property name="url" value="${DB_URL}"/>
-        <property name="username" value="${DB_USERNAME}"/>
-        <property name="password" value="${DB_PASSWORD}"/>
+        <property name="driverClassName" value="${db.driver}"/>
+        <property name="url" value="${db.url}"/>
+        <property name="username" value="${db.username}"/>
+        <property name="password" value="${db.password}"/>
         <property name="poolPreparedStatements" value="true" />
         <property name="maxActive" value="100" />
         <property name="maxWait" value="1000" />
      </bean> 
+
 </beans>
 ```
 
 `datasource.properties`
 ```xml
-DB_DRIVER=com.mysql.jdbc.Driver
-DB_URL=jdbc:mysql://110.15.7.181:3306/YONHAP?useUnicode=true&characterEncoding=UTF8
-DB_USERNAME=yonhap
-DB_PASSWORD=cloud3336
+db.driver=com.mysql.jdbc.Driver
+db.url=Jdbc:mysql://110.15.7.181:3306/YONHAP?useUnicode=true&characterEncoding=UTF8
+db.username=yonhap
+db.password=cloud3336
 ```
 
 ---
@@ -185,11 +186,11 @@ public class NewsVo {
 }
 ```
 
-`main/resources/META-INF/mybatis/mapper/kyun/news/newsMapper.xml/newsMapper.xml`
+`main/resources/META-INF/mybatis/mapper/kyun/framework/news/newsMapper.xml`
 ```xml
-<mapper namespace="kyun.news.mapper.NewsMapper">
+<mapper namespace="kyun.framework.news.mapper.NewsMapper">
 
-	<select id="selectArticleList" resultType="kyun.news.vo.NewsVo">
+	<select id="selectArticleList" resultType="kyun.framework.news.vo.NewsVo">
 		<![CDATA[
 			SELECT * FROM SAMPLE  
 		]]> 
@@ -214,7 +215,7 @@ public class NewsVo {
     </bean> 
        
     <bean class="org.mybatis.spring.mapper.MapperScannerConfigurer">
-        <property name="basePackage" value="kyun.news" />
+        <property name="basePackage" value="kyun.framework.news" />
         <property name="annotationClass" value="org.springframework.stereotype.Repository"/>
     </bean>
 
@@ -254,3 +255,182 @@ public class NewsVo {
 ---
 
 ### JPA
+
+`Team.java`
+```java
+@Entity
+@Table(name = "teams")
+public class Team {
+
+    @Id
+    @GeneratedValue
+    private Integer id;
+
+    private String teamName;
+
+    private Integer rating;
+
+    public String getTeamName() {
+        return teamName;
+    }
+
+    public void setTeamName(String teamName) {
+        this.teamName = teamName;
+    }
+
+    public Integer getId() {
+        return id;
+    }
+
+    public void setId(Integer id) {
+        this.id = id;
+    }
+
+    public Integer getRating() {
+        return rating;
+    }
+
+    public void setRating(Integer rating) {
+        this.rating = rating;
+    }
+}
+```
+
+`TeamDao.java`
+```java
+public interface TeamDao {
+
+    public void addTeam(Team team);
+
+    public void updateTeam(Team team);
+
+    public Team getTeam(int id);
+
+    public void deleteTeam(int id);
+
+    public List<Team> getTeams();
+}
+```
+
+`TeamDaoImpl.java`
+```java
+@Repository
+public class TeamDaoImpl implements TeamDao {
+
+    @Autowired
+    private SessionFactory sessionFactory;
+
+    private Session getCurrentSession() {
+        return sessionFactory.getCurrentSession();
+    }
+
+    public void addTeam(Team team) {
+        getCurrentSession().save(team);
+    }
+
+    public void updateTeam(Team team) {
+        Team teamToUpdate = getTeam(team.getId());
+        teamToUpdate.setTeamName(team.getTeamName());
+        teamToUpdate.setRating(team.getRating());
+        getCurrentSession().update(teamToUpdate);
+
+    }
+
+    public Team getTeam(int id) {
+        Team team = (Team) getCurrentSession().get(Team.class, id);
+        return team;
+    }
+
+    public void deleteTeam(int id) {
+        Team team = getTeam(id);
+        if (team != null)
+            getCurrentSession().delete(team);
+    }
+
+    @SuppressWarnings("unchecked")
+    public List<Team> getTeams() {
+        return getCurrentSession().createQuery("from Team").list();
+    }
+}
+```
+
+`META-INF/properties/application.properties`
+```
+db.driver=org.hsqldb.jdbc.JDBCDriver
+db.url=jdbc:hsqldb:mem:spring
+db.username=sa
+db.password=
+
+hibernate.dialect=org.hibernate.dialect.HSQLDialect
+hibernate.hbm2ddl.auto=create-drop
+entitymanager.packages.to.scan=kyun.framework.team.entity
+```
+
+`DbConfig.java`
+```java
+@Configuration
+@EnableTransactionManagement
+@ComponentScan(basePackages = { "kyun.framework.team" })
+@PropertySource("classpath:META-INF/properties/application.properties")
+public class DbConfig {
+
+    @Resource
+    private Environment env;
+
+    @Bean
+    public DataSource dataSource() {
+        DriverManagerDataSource dataSource = new DriverManagerDataSource();
+
+        dataSource.setDriverClassName(env.getRequiredProperty("db.driver"));
+        dataSource.setUrl(env.getRequiredProperty("db.url"));
+        dataSource.setUsername(env.getRequiredProperty("db.username"));
+        dataSource.setPassword(env.getRequiredProperty("db.password"));
+
+        return dataSource;
+    }
+
+    @Bean
+    public LocalSessionFactoryBean sessionFactory() {
+        LocalSessionFactoryBean sessionFactoryBean = new LocalSessionFactoryBean();
+        sessionFactoryBean.setDataSource(dataSource());
+        sessionFactoryBean.setPackagesToScan(env.getRequiredProperty("entitymanager.packages.to.scan"));
+        sessionFactoryBean.setHibernateProperties(hibProperties());
+
+        return sessionFactoryBean;
+    }
+
+    @Bean
+    public HibernateTransactionManager transactionManager() {
+        HibernateTransactionManager transactionManager = new HibernateTransactionManager();
+        transactionManager.setSessionFactory(sessionFactory().getObject());
+
+        return transactionManager;
+    }
+
+    private Properties hibProperties() {
+        return new Properties() {
+            {
+                setProperty("hibernate.dialect", env.getRequiredProperty("hibernate.dialect"));
+                setProperty("hibernate.hbm2ddl.auto", env.getRequiredProperty("hibernate.hbm2ddl.auto"));
+            }
+        };
+    }
+}
+```
+
+`TeamDaoTest.java`
+```java
+@RunWith(SpringJUnit4ClassRunner.class)
+@ContextConfiguration(classes = DbConfig.class)
+public class TeamDaoTest {
+
+    @Resource
+    TeamDao teamDao;
+
+    @Test
+    @Transactional
+    public void getTeams() {
+        teamDao.getTeams();
+    }
+}
+```
