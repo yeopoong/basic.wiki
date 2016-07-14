@@ -1,17 +1,16 @@
 ### 개발환경
+
  * JDK 설치   
  http://www.oracle.com/technetwork/java/javase/downloads/index.html
-   > $ java -version
+   > $ java -version  
+
  * Eclipse 설치  
  http://www.eclipse.org/downloads/
 
 ---
 
 ### 자바 시작하기 
- * Maven Project
-   > $ pom.xml
-
- * Hello World Example  
+ * Java Application   
    `HelloWorld.java`
    ```java
     public class HelloWorld {
@@ -22,7 +21,11 @@
         }
     }
    ```
+   컴파일한다.
    > $ javac HelloWorld.java 
+
+   실행한다.
+   > $ java HelloWorld
 
  * JVM 구조
    * Static
@@ -39,79 +42,6 @@
 >  * Inheritance
 >  * Polymorphism
 
-#### 실습
-`Car.java`
-```java
-public class Car {
-
-    int x;
-    int y;
-    Color color;
-
-    public void setColor(Color color) {
-        this.color = color;
-    }
-
-    public void setLocation(int x, int y) {
-        this.x = x;
-        this.y = y;
-    }
-
-    public void move(boolean horizontal) {
-        if (horizontal) {
-            x = x + 1;
-        } else {
-            y = y + 1;
-        }
-    }
-}
-```
-
-`Road.java`
- ```java
-public class Road {
-
-    private Car[] cars = new Car[10];
-    private int index;
-
-    public void addCar(Car car) {
-        cars[index++] = car;
-    }
-
-    public void allCar() {
-        for (Car car : cars) {
-            System.out.println(car);
-        }
-    }
-}
-```
-
-`AutoDriveSystem.java`
-```java
-public static void main(String[] args) {
-        Road road = new Road();
-
-        Car car = new Car();
-        car.setColor(Color.RED);
-        car.setLocation(20, 100);
-        road.addCar(car);
-        car.move(true);
-
-        car = new Car();
-        car.setColor(Color.YELLOW);
-        car.setLocation(50, 200);
-        road.addCar(car);
-        car.move(true);
-
-        car = new Car();
-        car.setColor(Color.BLUE);
-        car.setLocation(300, 20);
-        road.addCar(car);
-        car.move(false);
-
-        road.allCar();
-    }
-```
 
 ---
 
@@ -123,7 +53,7 @@ public static void main(String[] args) {
 * 소수형: float, double
 * 기타: boolean
 
-> 형변환(Casting): 작은범위에서 큰범위로는 묵시적으로 가능하다.
+> 형변환(Casting): 자료형의 범위가 작은것에서 큰것으로는 묵시적 형변환이 가능하다.
 
 #### 제어문
 
