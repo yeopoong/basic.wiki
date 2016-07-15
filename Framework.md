@@ -244,14 +244,18 @@ Eclipse Servers 뷰에서 New > Servers 를 클릭한다.
 ##### REST 기본요소
 * 리소스  
 REST는 리소스 지향 아키텍쳐 스타일이라는 정의 답게 모든 것을 리소스 즉 명사로 표현을 하며, 각 세부 리소스에는 id를 붙인다.
+
 * 메서드   
-메서드 | 의미 | Idempotent
------- | ---- | ---------
+
+Method | CRUD | Idempotent
+------ | ---- | ----------
 POST | Create | No
 GET | Select | Yes
 PUT | Update | Yes
 DELETE | Delete | Yes
-* 메세지
+
+* 메세지  
+요청/응답 데이터
 
 
 #### JSON 을 이용한 요청/응답
