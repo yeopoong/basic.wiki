@@ -1,17 +1,20 @@
-### 개발환경
+### 개발환경 설정
 
- * JDK 설치   
- http://www.oracle.com/technetwork/java/javase/downloads/index.html
-   > $ java -version  
+#### JDK 설치   
+http://www.oracle.com/technetwork/java/javase/downloads/index.html
 
- * Eclipse 설치  
- http://www.eclipse.org/downloads/
+환경변수에 `JAVA_HOME`을 설정한다.  
+다음과 같이 `java` 명령을 실행하여 정상 설치 및 설정을 확인하다. 
+> $ java -version  
+
+#### Eclipse 설치  
+http://www.eclipse.org/downloads/
 
 ---
 
-### 자바 시작하기 
+### 자바 프로젝트 시작하기 
 
-#### 자바 프로젝트 생성
+#### 프로젝트 생성
 
 Eclipse에서 File> New > Maven Project를 선택한다.  
 [X] Create a simple project 에 체크한다.
@@ -32,6 +35,41 @@ Packaging: `war` 를 선택하고 Finish를 클릭한다.
   <packaging>war</packaging>
 </project>
 ```
+
+Java Compiler 버전을 JDK 1.8 버전으로 설정하기 위해서 다음을 추가한다.  
+`web.xml is missing` 오류를 방지하기 위해서 maven-war-plugin 설정도 추가한다. 
+
+`pom.xml`
+```xml
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.5</version>
+                <configuration>
+                    <source>1.8</source>
+                    <target>1.8</target>
+                    <encoding>UTF-8</encoding>
+                </configuration>
+            </plugin>
+            <plugin>
+                <artifactId>maven-war-plugin</artifactId>
+                <version>2.4</version>
+                <configuration>
+                    <warSourceDirectory>src/main/webapps</warSourceDirectory>
+                    <failOnMissingWebXml>false</failOnMissingWebXml>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+```
+
+Eclipse 프로젝트의 JRE System Library 버전을 변경하기 위해서 다음을 수행한다.  
+프로젝트에서 마우스 오른쪽 버튼을 클릭하고 팝업 메뉴에서 Maven > Update Project... 를 수행한다.
+
+다음과 같이 JRE System Library 버전이 변경된다.
+![](image/eclipse_project.png)
 
 #### Java Application   
 
@@ -54,6 +92,9 @@ Eclipse에서는 디폴트로 자동컴파일이 설정되어 있기 때문에 R
 
 클래스를 실행한다.
 > $ java HelloWorld
+
+
+
 
 #### JVM 구조
 
