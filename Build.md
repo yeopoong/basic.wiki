@@ -40,22 +40,26 @@ Eclipse 에서 Maven 프로젝트 생성
 #### 설치 및 환경설정 
 
 ##### Download
+Gradle 사용하기 위해서 다음 파일을 다운로드 받고 압축을 푼다.
 
 >$ https://services.gradle.org/distributions/gradle-2.14-bin.zip  
 >$ unzip gradle-2.14-bin.zip 
 
 ##### Env
+환경변수를 설정한다.
 
 ```
 GRADLE_HOME=C:\dev\gradle-2.14
 PATH=%GRADLE_HOME%\bin
 ```
 
+설치 및 환경 설정이 완료되면 다음 명령으로 그래들의 버전을 확인한다.
 >$ gradle --version 
 
 #### Gradle Intro
 
   * Plugin & Goal
+  Gradel은 메이븐 약
 
     `build.gradle`
     ```gradle

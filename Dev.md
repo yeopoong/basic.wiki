@@ -10,27 +10,56 @@
 ---
 
 ### 자바 시작하기 
- * Java Application   
-   `HelloWorld.java`
-   ```java
-    public class HelloWorld {
 
-        public static void main(String[] args) {
-            String message = "Hello World!";
-            System.out.println(message);
-        }
+#### 자바 프로젝트 생성
+
+Eclipse에서 File> New > Maven Project를 선택한다.  
+[X] Create a simple project 에 체크한다.
+![](image/maven_new.png)
+
+Group Id : nhn  
+Artifact Id: nhn  
+Packaging: `war` 를 선택하고 Finish를 클릭한다.
+![](image/maven_next.png)
+
+프로젝트가 생성되고 다음과 같이 `pom.xml` 파일이 생성된 것을 확인할 수 있다.
+```xml
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>nhn</groupId>
+  <artifactId>nhn</artifactId>
+  <version>0.0.1-SNAPSHOT</version>
+  <packaging>war</packaging>
+</project>
+```
+
+#### Java Application   
+
+`HelloWorld.java`
+```java
+public class HelloWorld {
+
+    public static void main(String[] args) {
+        String message = "Hello World!";
+        System.out.println(message);
     }
-   ```
-   컴파일한다.
-   > $ javac HelloWorld.java 
+}
+```
 
-   실행한다.
-   > $ java HelloWorld
+Eclipse에서는 디폴트로 자동컴파일이 설정되어 있기 때문에 Run > Run 을 클릭하면 실행 결과를 콘솔 창에서 확인할 수 있다.
 
- * JVM 구조
-   * Static
-   * Stack
-   * Heap
+참고> 명령행 콘솔해서 실행하는 방법  
+소스코드를 컴파일한다.
+> $ javac HelloWorld.java 
+
+클래스를 실행한다.
+> $ java HelloWorld
+
+#### JVM 구조
+
+* Static
+* Stack
+* Heap
 
 ---
 
@@ -100,22 +129,27 @@ public interface List {
 }
 ```
 
-참조: [단위테스트](Test#junit%EC%9D%84-%EC%9D%B4%EC%9A%A9%ED%95%9C-%EB%8B%A8%EC%9C%84%ED%85%8C%EC%8A%A4%ED%8A%B8)
+다음의 단위테스크 클래스를 사용하여 테스트가 모두 성공하도록 구현한다.  
+[단위테스트 클래스](Test#junit%EC%9D%84-%EC%9D%B4%EC%9A%A9%ED%95%9C-%EB%8B%A8%EC%9C%84%ED%85%8C%EC%8A%A4%ED%8A%B8)
 
 ---
 
 ### Java Collections Framework
- * Collection   
- The root interface in the *collection hierarchy*.
-   * List 
-   An ordered collection (also known as a *sequence*).
-     * ArrayList
-   * Set  
-   A collection that contains no duplicate elements.
-     * HashSet 
- * Map  
- An object that maps keys to values.
-     * HashMap 
+
+자바 콜렉션 프레임워크는 자료구조를 구현해 놓은 자바 라이브러리이다.
+
+주요 인터페이스와 자주 사용하는 클래스는 다음과 같다.
+* Collection   
+The root interface in the *collection hierarchy*.
+* List 
+An ordered collection (also known as a *sequence*).
+  * ArrayList
+* Set  
+A collection that contains no duplicate elements.
+  * HashSet 
+* Map  
+An object that maps keys to values.
+  * HashMap 
 
 ---
 
