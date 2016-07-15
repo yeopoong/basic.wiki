@@ -399,3 +399,11 @@ https://chrome.google.com/webstore/category/apps?utm_source=chrome-ntp-icon
 * `Send` 버튼을 누르면 요청이 전송되고 다음과 같이 "OK" 응답이 돌아오면 정상 처리된 것이다.
 
 ![](image/postman_test_ok.png)
+
+* 다음 URL을 호출하여 정상 응답을 확인한다. 
+
+> http://localhost:8080/nhn/api/team/list
+
+```json
+[{"id":1,"teamName":"nhn","rating":5}]
+```
