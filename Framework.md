@@ -1,11 +1,12 @@
-### 프레임워크
 
-#### Spring Framework 개요
+### Spring Framework 개요
  * Lightweight Container Architecture
  * IoC(Inversion of Controll) 
    * Dependency Injection
 
-##### Hello World Example
+---
+
+### Hello World Example
 
 `Hello.java`
 ```java
@@ -28,7 +29,7 @@ public class HelloImpl implements Hello {
 
 `HelloTest.java`
 ```java
-@ContextConfiguration(locations = "classpath:META-INF/spring/app-context.xml")
+@ContextConfiguration(classes = DbConfig.class)
 @RunWith(SpringJUnit4ClassRunner.class)
 public class HelloTest {
 
@@ -43,76 +44,28 @@ public class HelloTest {
 }
 ```
 
-`src/main/resources/META-INF/app-context.xml`
-```xml
-<?xml version="1.0" encoding="UTF-8"?>
-<beans xmlns="http://www.springframework.org/schema/beans"
-	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-	xmlns:context="http://www.springframework.org/schema/context"
-	xmlns:tx="http://www.springframework.org/schema/tx"
-	xmlns:mvc="http://www.springframework.org/schema/mvc"
-    xmlns:aop="http://www.springframework.org/schema/aop"
-	xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd
-	http://www.springframework.org/schema/context http://www.springframework.org/schema/context/spring-context.xsd
-	http://www.springframework.org/schema/mvc http://www.springframework.org/schema/mvc/spring-mvc.xsd
-    http://www.springframework.org/schema/aop http://www.springframework.org/schema/aop/spring-aop-3.2.xsd
-	http://www.springframework.org/schema/tx http://www.springframework.org/schema/tx/spring-tx-3.1.xsd">
-    
-    <!-- Root Context: defines shared resources visible to all other web components -->
-    <context:component-scan base-package="kyun.framework.hello" use-default-filters="false">
-        <context:include-filter type="annotation" expression="org.springframework.stereotype.Component" />
-        <context:include-filter type="annotation" expression="org.springframework.stereotype.Repository" />
-        <context:include-filter type="annotation" expression="org.springframework.stereotype.Service" />
-    </context:component-scan>
+컴포넌트 스캔을 위해서 `DbConfig` 클래스의 ComponentScan 패키지에 다음을 추가한다.
 
-</beans>
+`DbConfig.java`
+```java
+@ComponentScan(basePackages = { "nhn.framework.team, nhn.framework.hello" })
 ```
 
-#### Spring Web MVC
+---
+
+### Spring Web MVC
  `The request processing workflow in Spring Web MVC (high level)`
 ![](image/spring_mvc.png)
 사진출처: http://docs.spring.io/spring/docs/current/spring-framework-reference/html/mvc.html
 
-#####  MVC Architecture
+###  MVC Architecture
 ![](image/mvc.png)
 
-##### Spring 환경설정
+---
 
-`src/main/resources/META-INF/spring/app-context-test.xml`
-```xml
-<?xml version="1.0" encoding="UTF-8"?>
-<beans xmlns="http://www.springframework.org/schema/beans"
-	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-	xmlns:context="http://www.springframework.org/schema/context"
-	xmlns:tx="http://www.springframework.org/schema/tx"
-	xmlns:mvc="http://www.springframework.org/schema/mvc"
-    xmlns:aop="http://www.springframework.org/schema/aop"
-	xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd
-	http://www.springframework.org/schema/context http://www.springframework.org/schema/context/spring-context.xsd
-	http://www.springframework.org/schema/mvc http://www.springframework.org/schema/mvc/spring-mvc.xsd
-    http://www.springframework.org/schema/aop http://www.springframework.org/schema/aop/spring-aop-3.2.xsd
-	http://www.springframework.org/schema/tx http://www.springframework.org/schema/tx/spring-tx-3.1.xsd">
-    
-    <!-- Root Context: defines shared resources visible to all other web components -->
-    <context:component-scan base-package="kyun" use-default-filters="false">
-        <context:include-filter type="annotation" expression="org.springframework.stereotype.Component" />
-        <context:include-filter type="annotation" expression="org.springframework.stereotype.Repository" />
-        <context:include-filter type="annotation" expression="org.springframework.stereotype.Service" />
-    </context:component-scan>
+### Hello Web Application
 
-	<bean class="org.springframework.beans.factory.config.PropertyPlaceholderConfigurer">
-        <property name="locations">
-            <value>classpath:META-INF/properties/datasource.properties</value>
-        </property>
-    </bean>
-
-    <import resource="classpath:META-INF/datasource/datasource-context.xml" />
-    <import resource="classpath:META-INF/datasource/datasource-transaction.xml" />
-    <import resource="classpath:META-INF/mybatis/mybatis-context.xml" />
-    
-</beans>
-```
-##### Controller
+#### Controller
 
 `HelloController.java`
 ```java
@@ -136,6 +89,8 @@ public class HelloController {
 }
 ```
 
+#### JSP
+
 `hello.jsp`
 ```jsp
 <?xml version="1.0" encoding="UTF-8" ?>
@@ -150,6 +105,8 @@ public class HelloController {
 </body>
 </html>
 ```
+
+#### WEB Application Configuration 클래스
 
 `WebConfig.java`
 ```java
@@ -222,6 +179,47 @@ public class WebInitializer extends AbstractAnnotationConfigDispatcherServletIni
 }
 ```
 
+#### Spring Web MVC 사용을 위한 라이브러리 의존성 추가 
+
+`pom.xml`
+```xml
+        <!-- Spring Web MVC -->
+        <dependency>
+            <groupId>org.springframework</groupId>
+            <artifactId>spring-webmvc</artifactId>
+            <version>4.2.2.RELEASE</version>
+        </dependency>
+
+        <!-- Servlet -->
+        <dependency>
+            <groupId>javax.servlet</groupId>
+            <artifactId>javax.servlet-api</artifactId>
+            <version>3.0.1</version>
+            <scope>compile</scope>
+        </dependency>
+        
+        <!-- JSTL -->
+        <dependency>
+            <groupId>jstl</groupId>
+            <artifactId>jstl</artifactId>
+            <version>1.2</version>
+        </dependency>
+```
+
+
+#### Tomcat Deploy & Test
+
+##### Tomcat 설치
+
+##### WAR 배포
+
+##### 테스트 
+
+> http://localhost:8080/nhn/hello
+
+> http://localhost:8080/nhn/hello/sayHello?message=World
+
+
 ---
 
 #### REST API 
@@ -272,22 +270,9 @@ public class TeamRestController {
 다음과 같이 `getServletConfigClasses()` 에 `RestConfig.class`를 추가한다.  
 `WebInitializer.java`
 ```java
-public class WebInitializer extends AbstractAnnotationConfigDispatcherServletInitializer {
-
-    @Override
-    protected Class<?>[] getRootConfigClasses() {
-        return new Class[] { DbConfig.class };
-    }
-
     @Override
     protected Class<?>[] getServletConfigClasses() {
         return new Class[] { WebConfig.class, RestConfig.class };
     }
-
-    @Override
-    protected String[] getServletMappings() {
-        return new String[] { "/" };
-    }
-
 }
 ```
