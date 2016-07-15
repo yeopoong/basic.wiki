@@ -209,9 +209,19 @@ public class WebInitializer extends AbstractAnnotationConfigDispatcherServletIni
 
 #### Tomcat Deploy & Test
 
-##### Tomcat 설치
+http://mirror.navercorp.com/apache/tomcat/tomcat-8/v8.0.36/bin/apache-tomcat-8.0.36-windows-x64.zip
+다운로드 받은 파일을 적당한 디렉토리에 압축을 푼다.  
+Eclipse Servers 뷰에서 New > Servers 를 클릭한다.
 
-##### WAR 배포
+`Apache > Tomcat v8.0 Server` 를 선택하고 `Next` 를 클릭한다.
+![](image/tomcat_install1.png)
+
+`Tomcat installation directory` 를 선택하고 `Next` 를 클릭한다.
+![](image/tomcat_install2.png)
+
+`nhn` 어플리케이션을 Add하고 `Finish` 를 클릭한다.
+![](image/tomcat_install3.png)
+
 
 ##### 테스트 
 
@@ -222,17 +232,35 @@ public class WebInitializer extends AbstractAnnotationConfigDispatcherServletIni
 
 ---
 
-#### REST API 
 
-##### REST 개요 
+### REST API 
 
-##### JSON 을 이용한 요청/응답
+#### REST 개요 
+
+> REST는 웹의 창시자(HTTP) 중의 한 사람인 Roy Fielding의 2000년 논문에 의해서 소개되었다. 
+현재의 아키텍쳐가 웹의 본래 설계의 우수성을 많이 사용하지 못하고 있다고 판단했기 때문에, 
+웹의 장점을 최대한 활용할 수 있는 네트워크 기반의 아키텍쳐를 소개했는데 그것이 바로 Representational safe transfer (REST)이다.
+
+##### REST 기본요소
+* 리소스  
+REST는 리소스 지향 아키텍쳐 스타일이라는 정의 답게 모든 것을 리소스 즉 명사로 표현을 하며, 각 세부 리소스에는 id를 붙인다.
+* 메서드   
+메서드 | 의미 | Idempotent
+------ | ---- | ---------
+POST | Create | No
+GET | Select | Yes
+PUT | Update | Yes
+DELETE | Delete | Yes
+* 메세지
+
+
+#### JSON 을 이용한 요청/응답
 
 `RestConfig.java`
 ```java
 @Configuration
 @EnableWebMvc
-@ComponentScan(basePackages = { "kyun.framework.team.controller.api" }, useDefaultFilters = false, includeFilters = {
+@ComponentScan(basePackages = { "kyun.framework.team.controller" }, useDefaultFilters = false, includeFilters = {
         @Filter(Controller.class) })
 public class RestConfig extends WebMvcConfigurerAdapter {
 
@@ -244,6 +272,53 @@ public class RestConfig extends WebMvcConfigurerAdapter {
         MappingJackson2HttpMessageConverter converter = new MappingJackson2HttpMessageConverter();
 
         return converter;
+    }
+}
+```
+
+`TeamService.java`
+```java
+public interface TeamService {
+    public void addTeam(Team team);
+    public void updateTeam(Team team);
+    public Team getTeam(int id);
+    public void deleteTeam(int id);
+    public List<Team> getTeams();
+}
+```
+
+`TeamService.java`
+```java
+@Service
+@Transactional
+public class TeamServiceImpl implements TeamService {
+
+    @Autowired
+    private TeamDao teamDao;
+
+    @Override
+    public void addTeam(Team team) {
+        teamDao.addTeam(team);
+    }
+
+    @Override
+    public void updateTeam(Team team) {
+        teamDao.updateTeam(team);
+    }
+
+    @Override
+    public Team getTeam(int id) {
+        return teamDao.getTeam(id);
+    }
+
+    @Override
+    public void deleteTeam(int id) {
+        teamDao.deleteTeam(id);
+    }
+
+    @Override
+    public List<Team> getTeams() {
+        return teamDao.getTeams();
     }
 }
 ```
@@ -264,6 +339,15 @@ public class TeamRestController {
 		
 		return teams;
 	}
+    
+    @RequestMapping(value = "/add", method = RequestMethod.POST)
+	@ResponseBody
+    public String addTeam(@RequestBody Team team) {
+
+        teamService.addTeam(team);
+
+        return "OK"; 
+    }
 }
 ```
 
@@ -276,3 +360,42 @@ public class TeamRestController {
     }
 }
 ```
+
+#### JSON 사용을 위한 라이브러리 의존성 추가 
+
+`pom.xml`
+```xml
+        <!-- JSON -->
+        <dependency>
+			<groupId>com.fasterxml.jackson.core</groupId>
+			<artifactId>jackson-databind</artifactId>
+			<version>2.5.1</version>
+		</dependency>
+```
+
+#### REST Test
+
+##### Postman 설치 
+
+다음의 크롬 웹스토어에서 `Postman` 을 찾아 설치한다.  
+https://chrome.google.com/webstore/category/apps?utm_source=chrome-ntp-icon
+
+![](image/postman.png)
+
+크롬앱에서 Postman을 실행하고 다음과 같이 테스트를 수행한다.  
+* Method: POST 선택  
+* URL: http://localhost:8080/nhn/api/team/add  
+* Body 탭에서 `raw` 타입을 선택하고 `JSON` 포멧으로 변경한다.
+* 다음과 같이 요청 메세지를 입력한다.
+```
+{
+"teamName":"nhn",
+"rating":5
+}
+```
+
+![](image/postman_test.png)
+
+* `Send` 버튼을 누르면 요청이 전송되고 다음과 같이 "OK" 응답이 돌아오면 정상 처리된 것이다.
+
+![](image/postman_test_ok.png)
