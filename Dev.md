@@ -93,10 +93,9 @@ Eclipse에서는 디폴트로 자동컴파일이 설정되어 있기 때문에 R
 클래스를 실행한다.
 > $ java HelloWorld
 
+---
 
-
-
-#### JVM 구조
+### JVM 구조
 
 * Static
 * Stack

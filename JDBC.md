@@ -125,44 +125,13 @@ public class JdbcTest {
 </dependencies>
 ```
 
-### DataSource 
-
- * Connection Pool vs. DataSource
-
-`datasource-context.xml`
-```xml
-<?xml version="1.0" encoding="UTF-8"?>
-<beans xmlns="http://www.springframework.org/schema/beans" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-	xsi:schemaLocation="
-		http://www.springframework.org/schema/beans 
-		http://www.springframework.org/schema/beans/spring-beans.xsd">
-        
-    <bean id="dataSource" class="org.apache.commons.dbcp.BasicDataSource">
-        <property name="driverClassName" value="${db.driver}"/>
-        <property name="url" value="${db.url}"/>
-        <property name="username" value="${db.username}"/>
-        <property name="password" value="${db.password}"/>
-        <property name="poolPreparedStatements" value="true" />
-        <property name="maxActive" value="100" />
-        <property name="maxWait" value="1000" />
-     </bean> 
-
-</beans>
-```
-
-`datasource.properties`
-```xml
-db.driver=com.mysql.jdbc.Driver
-db.url=Jdbc:mysql://110.15.7.181:3306/YONHAP?useUnicode=true&characterEncoding=UTF8
-db.username=yonhap
-db.password=cloud3336
-```
-
 ---
 
 ### MyBatis 
 
 Mybatis Persistence Layer Framework
+
+#### Mapper & VO
 
 `NewsMapper`
 ```java
@@ -199,6 +168,53 @@ public class NewsVo {
 </mapper>	
 ```
 
+#### DataSource 
+
+##### Connection Pool & DataSource
+
+데이터베이스 연결 시 성능을 향상 시키기 위해서 **커넥션풀**을 사용한다.  
+자바에서 커넥션풀을 사용하기 위한 표준 인터페이스가 `DataSource` 이다.
+
+Apach DBCP BasicDataSource 커넥션풀을 사용하기 위해서 다음과 같이 설정을 추가한다.
+
+`datasource-context.xml`
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="
+		http://www.springframework.org/schema/beans 
+		http://www.springframework.org/schema/beans/spring-beans.xsd">
+        
+    <bean id="dataSource" class="org.apache.commons.dbcp.BasicDataSource">
+        <property name="driverClassName" value="${db.driver}"/>
+        <property name="url" value="${db.url}"/>
+        <property name="username" value="${db.username}"/>
+        <property name="password" value="${db.password}"/>
+        <property name="poolPreparedStatements" value="true" />
+        <property name="maxActive" value="100" />
+        <property name="maxWait" value="1000" />
+    </bean> 
+
+</beans>
+```
+
+데이터베이스 연결을 위한 정보는 다음과 같이 프로퍼티로 관리한다.
+`datasource.properties`
+```xml
+db.driver=com.mysql.jdbc.Driver
+db.url=Jdbc:mysql://110.15.7.181:3306/YONHAP?useUnicode=true&characterEncoding=UTF8
+db.username=yonhap
+db.password=cloud3336
+```
+
+
+#### MyBatis 설정 
+
+##### SqlSessionFactory 와 MapperScanner 설정
+
+SqlSessionFactory에서 사용할 DataSource 를 지정한다.
+`SQL Mapper XML` 경로와 `Mapper Interface` 스캔을 위한 경로를 지정한다. 
+
 `mybatis-context.xml`
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -211,7 +227,7 @@ public class NewsVo {
     <bean id="sqlSessionFactory" class="org.mybatis.spring.SqlSessionFactoryBean">
         <property name="dataSource" ref="dataSource"/>
         <property name="configLocation" value="classpath:/META-INF/mybatis/mybatis-config.xml"/>
-        <property name="mapperLocations" value="classpath:/META-INF/mybatis/mapper/kyun/**/*.xml" />
+        <property name="mapperLocations" value="classpath:/META-INF/mybatis/mapper/**/*.xml" />
     </bean> 
        
     <bean class="org.mybatis.spring.mapper.MapperScannerConfigurer">
@@ -221,6 +237,8 @@ public class NewsVo {
 
 </beans>
 ```
+
+##### MyBatis Framework Configuration 설정 
 
 `mybatis-config.xml`
 ```xml
@@ -240,6 +258,8 @@ public class NewsVo {
 </configuration>
 ```
 
+##### Spring Application Context 설정
+
 `app-context.xml`
 ```xml
     <bean class="org.springframework.beans.factory.config.PropertyPlaceholderConfigurer">
@@ -251,6 +271,81 @@ public class NewsVo {
     <import resource="classpath:META-INF/datasource/datasource-context.xml" />
     <import resource="classpath:META-INF/mybatis/mybatis-context.xml" />
 ```
+
+#### MyBatis Framework 사용을 위한 의존성 추가 
+
+`pom.xml`
+```xml
+        <!-- Spring -->
+        <dependency>
+            <groupId>org.springframework</groupId>
+            <artifactId>spring-context-support</artifactId>
+            <version>4.2.2.RELEASE</version>
+        </dependency>
+        
+        <dependency>
+            <groupId>org.springframework</groupId>
+            <artifactId>spring-jdbc</artifactId>
+            <version>4.2.2.RELEASE</version>
+        </dependency>
+        
+        <!-- Spring Test -->
+        <dependency>
+            <groupId>org.springframework</groupId>
+            <artifactId>spring-test</artifactId>
+            <version>4.2.2.RELEASE</version>
+            <scope>test</scope>
+        </dependency>
+        
+        <!-- MySQL Driver -->
+        <dependency>
+            <groupId>mysql</groupId>
+            <artifactId>mysql-connector-java</artifactId>
+            <version>5.1.37</version>
+        </dependency>
+        
+        <!-- MyBatis -->
+        <dependency>
+            <groupId>org.mybatis</groupId>
+            <artifactId>mybatis</artifactId>
+            <version>3.3.0</version>
+        </dependency>
+        
+        <dependency>
+            <groupId>org.mybatis</groupId>
+            <artifactId>mybatis-spring</artifactId>
+            <version>1.2.3</version>
+        </dependency>
+        
+        <!-- DBCP DataSource -->
+        <dependency>
+            <groupId>commons-dbcp</groupId>
+            <artifactId>commons-dbcp</artifactId>
+            <version>1.4</version>
+        </dependency>
+```
+
+#### 테스트 클래스 개발
+
+테스트를 위해서 다음과 같이 테스트 클래스를 작성한다.
+
+`NewsMapperTest.java`
+```java
+@ContextConfiguration(locations = "classpath:META-INF/spring/app-context.xml")
+@RunWith(SpringJUnit4ClassRunner.class)
+public class NewsMapperTest {
+    
+    @Autowired
+    NewsMapper mapper;
+    
+    @Test
+    public void selectArticleList() {
+        NewsVo vo = new NewsVo();
+        List<NewsVo> list = mapper.selectArticleList(vo);
+        assertNotNull(list);
+    }
+}
+``` 
 
 ---
 
