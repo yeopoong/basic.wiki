@@ -241,9 +241,11 @@ Eclipse Servers 뷰에서 New > Servers 를 클릭한다.
 현재의 아키텍쳐가 웹의 본래 설계의 우수성을 많이 사용하지 못하고 있다고 판단했기 때문에, 
 웹의 장점을 최대한 활용할 수 있는 네트워크 기반의 아키텍쳐를 소개했는데 그것이 바로 Representational safe transfer (REST)이다.
 
-##### REST 기본요소
+#### REST 기본요소
 * 리소스  
 REST는 리소스 지향 아키텍쳐 스타일이라는 정의 답게 모든 것을 리소스 즉 명사로 표현을 하며, 각 세부 리소스에는 id를 붙인다.
+
+  > http://localhost:8080/nhn/api/team/1
 
 * 메서드   
 
@@ -256,6 +258,10 @@ DELETE | Delete | Yes
 
 * 메세지  
 요청/응답 데이터
+
+```json
+[{"id":1,"teamName":"nhn","rating":5}]
+```
 
 
 #### JSON 을 이용한 요청/응답

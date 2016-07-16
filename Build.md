@@ -26,9 +26,6 @@
     </dependency>
     ```
     
-#### Maven Project
-Eclipse 에서 Maven 프로젝트 생성
-
 ---
 
 ### Gradle
@@ -36,6 +33,8 @@ Eclipse 에서 Maven 프로젝트 생성
 [Gradle.org](gradel.org)
 
 > 앤트의 유연함과 메이븐 규약의 특성을 모두 지원하는 그루비 기반의 빌드 플랫폼
+
+---
 
 #### 설치 및 환경설정 
 
@@ -56,10 +55,11 @@ PATH=%GRADLE_HOME%\bin
 설치 및 환경 설정이 완료되면 다음 명령으로 그래들의 버전을 확인한다.
 >$ gradle --version 
 
-#### Gradle Intro
+---
 
-  * Plugin & Goal
-  Gradel은 메이븐 약
+#### Gradle 기본
+
+  * Plugin 
 
     `build.gradle`
     ```gradle
@@ -88,42 +88,7 @@ PATH=%GRADLE_HOME%\bin
     }
     ```
 
-#### Gradle Project
+#### 메이븐에서 그래들로 전환
+
 Eclipse 에서 Gradle 프로젝트 생성
 
-`build.gradle`
-```gradle
-apply plugin: 'java'
-apply plugin: 'eclipse'
-
-sourceCompatibility = 1.8
-version = '1.0'
-
-jar {
-    manifest {
-        attributes 'Implementation-Title': 'Gradle Quickstart',
-                   'Implementation-Version': version
-    }
-}
-
-repositories {
-    mavenCentral()
-}
-
-dependencies {
-    compile group: 'commons-collections', name: 'commons-collections', version: '3.2'
-    testCompile group: 'junit', name: 'junit', version: '4.+'
-}
-
-test {
-    systemProperties 'property': 'value'
-}
-
-uploadArchives {
-    repositories {
-       flatDir {
-           dirs 'repos'
-       }
-    }
-}
-```
