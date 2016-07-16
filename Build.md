@@ -84,9 +84,11 @@ PATH=%GRADLE_HOME%\bin
     ```gradle
     dependencies {
         compile group: 'commons-collections', name: 'commons-collections', version: '3.2'
-        testCompile group: 'junit', name: 'junit', version: '4.+'
+        testCompile group: 'junit', name: 'junit', version: '4.11'
+        testCompile group: "junit:junit:4.11'
     }
     ```
+
 
 #### 메이븐에서 그래들로 전환
 
