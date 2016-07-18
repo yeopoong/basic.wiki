@@ -6,7 +6,7 @@
   1. 기본문법
   1. Java Collections Framework
   1. 예외처리
-  1. I/O   
+  1. [I/O](IO)  
 
 1. [멀티 쓰레드](Thread)
   1. 쓰레드 개요
