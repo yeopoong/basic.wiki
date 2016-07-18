@@ -183,12 +183,12 @@ public class FileCopy {
 
 #### 파일 비동기 채널
 
-FileChannel의 read()와 write() 메소드는 파일 입출력 작업동안 블로킹(blocking) 된다.  
-자바 NIO는 불특정 다수의 파일 및 대용량 파일의 입출력 작업을 위해서 비동기 파일 채널(AsynchronousFileChannel)을 별도로 제공하고 있다.
+* FileChannel의 read()와 write() 메소드는 파일 입출력 작업동안 블로킹(blocking) 된다.  
+* 자바 NIO는 불특정 다수의 파일 및 대용량 파일의 입출력 작업을 위해서 비동기 파일 채널(AsynchronousFileChannel)을 별도로 제공하고 있다.
 
-AsynchronousFileChannel의 특징은 파일의 데이터 입출력을 위해 read()와 write() 메소드를 호출하면 스레드 풀에게 작업 처리를 요청하고 이 메소드들을 즉시 리턴한다.  
-실질적인 입출력 작업 처리는 스레드 풀의 작업 스레드가 담당한다. 
-작업 스레드가 파일 입출력을 완료하게 되면 콜백(callback) 메소드가 자동 호출되기 때문에 작업 완료 후 실행해야 할 코드가 있다면 콜백 메소드에 작성하면 된다.
+* AsynchronousFileChannel의 특징은 파일의 데이터 입출력을 위해 read()와 write() 메소드를 호출하면 스레드 풀에게 작업 처리를 요청하고 이 메소드들을 즉시 리턴한다.  
+* 실질적인 입출력 작업 처리는 스레드 풀의 작업 스레드가 담당한다.  
+* 작업 스레드가 파일 입출력을 완료하게 되면 콜백(callback) 메소드가 자동 호출되기 때문에 작업 완료 후 실행해야 할 코드가 있다면 콜백 메소드에 작성하면 된다.
 
 ![](image/nio.png)
 
