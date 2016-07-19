@@ -48,13 +48,15 @@ public class HelloTest {
 
 `DbConfig.java`
 ```java
-@ComponentScan(basePackages = { "nhn.framework.team, nhn.framework.hello" })
+@ComponentScan(basePackages = { "kyun.framework.team, kyun.framework.hello" })
 ```
 
 ---
 
 ### Spring Web MVC
- `The request processing workflow in Spring Web MVC (high level)`
+
+#### The request processing workflow in Spring Web MVC (high level)
+
 ![](image/spring_mvc.png)
 사진출처: http://docs.spring.io/spring/docs/current/spring-framework-reference/html/mvc.html
 
@@ -209,25 +211,27 @@ public class WebInitializer extends AbstractAnnotationConfigDispatcherServletIni
 
 #### Tomcat Deploy & Test
 
-http://mirror.navercorp.com/apache/tomcat/tomcat-8/v8.0.36/bin/apache-tomcat-8.0.36-windows-x64.zip
-다운로드 받은 파일을 적당한 디렉토리에 압축을 푼다.  
-Eclipse Servers 뷰에서 New > Servers 를 클릭한다.
+* http://mirror.navercorp.com/apache/tomcat/tomcat-8/v8.0.36/bin/apache-tomcat-8.0.36-windows-x64.zip
 
-`Apache > Tomcat v8.0 Server` 를 선택하고 `Next` 를 클릭한다.
+* 다운로드 받은 파일을 적당한 디렉토리에 압축을 푼다.  
+
+* Eclipse Servers 뷰에서 New > Servers 를 클릭한다.
+
+* `Apache > Tomcat v8.0 Server` 를 선택하고 `Next` 를 클릭한다.
 ![](image/tomcat_install1.png)
 
-`Tomcat installation directory` 를 선택하고 `Next` 를 클릭한다.
+* `Tomcat installation directory` 를 선택하고 `Next` 를 클릭한다.
 ![](image/tomcat_install2.png)
 
-`nhn` 어플리케이션을 Add하고 `Finish` 를 클릭한다.
+* `basic` 어플리케이션을 Add하고 `Finish` 를 클릭한다.
 ![](image/tomcat_install3.png)
 
 
 ##### 테스트 
 
-> http://localhost:8080/nhn/hello
+> http://localhost:8080/basic/hello
 
-> http://localhost:8080/nhn/hello/sayHello?message=World
+> http://localhost:8080/basic/hello/sayHello?message=World
 
 
 ---
@@ -245,7 +249,7 @@ Eclipse Servers 뷰에서 New > Servers 를 클릭한다.
 * 리소스  
 REST는 리소스 지향 아키텍쳐 스타일이라는 정의 답게 모든 것을 리소스 즉 명사로 표현을 하며, 각 세부 리소스에는 id를 붙인다.
 
-  > http://localhost:8080/nhn/api/team/1
+  > http://localhost:8080/basic/api/team/1
 
 * 메서드   
 
@@ -260,7 +264,7 @@ DELETE | Delete | Yes
 요청/응답 데이터
 
 ```json
-[{"id":1,"teamName":"nhn","rating":5}]
+[{"id":1,"teamName":"basic","rating":5}]
 ```
 
 
@@ -394,12 +398,12 @@ https://chrome.google.com/webstore/category/apps?utm_source=chrome-ntp-icon
 
 크롬앱에서 Postman을 실행하고 다음과 같이 테스트를 수행한다.  
 * Method: POST 선택  
-* URL: http://localhost:8080/nhn/api/team/add  
+* URL: http://localhost:8080/basic/api/team/add  
 * Body 탭에서 `raw` 타입을 선택하고 `JSON` 포멧으로 변경한다.
 * 다음과 같이 요청 메세지를 입력한다.
 ```
 {
-"teamName":"nhn",
+"teamName":"basic",
 "rating":5
 }
 ```
@@ -412,8 +416,8 @@ https://chrome.google.com/webstore/category/apps?utm_source=chrome-ntp-icon
 
 * 다음 URL을 호출하여 정상 응답을 확인한다. 
 
-> http://localhost:8080/nhn/api/team/list
+> http://localhost:8080/basic/api/team/list
 
 ```json
-[{"id":1,"teamName":"nhn","rating":5}]
+[{"id":1,"teamName":"basic","rating":5}]
 ```
