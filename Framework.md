@@ -44,14 +44,16 @@ public class HelloTest {
 }
 ```
 
-컴포넌트 스캔을 위해서 `DbConfig` 클래스의 ComponentScan 패키지에 다음을 추가한다.
+컴포넌트 스캔을 위해서 `WebConfig` 클래스의 ComponentScan 패키지에 다음을 추가한다.
 
-`DbConfig.java`
+`WebConfig.java`
 ```java
-@ComponentScan(basePackages = { "kyun.framework.team, kyun.framework.hello" })
+@ComponentScan(basePackages = { "kyun.framework.hello" })
 ```
 
+
 ---
+
 
 ### Spring Web MVC
 
@@ -63,7 +65,9 @@ public class HelloTest {
 ###  MVC Architecture
 ![](image/mvc.png)
 
+
 ---
+
 
 ### Hello Web Application
 
@@ -114,7 +118,7 @@ public class HelloController {
 ```java
 @EnableWebMvc
 @Configuration
-@ComponentScan(basePackages = { "kyun.framework.hello" })
+@ComponentScan(basePackages = { "kyun.framework.team.controller, kyun.framework.hello" })
 public class WebConfig extends WebMvcConfigurerAdapter {
 
     @Override
